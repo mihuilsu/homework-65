@@ -1,0 +1,45 @@
+<%- include('partials/header', { title: 'Data' }) %>
+
+<div class="page-header">
+  <div>
+    <h1 class="page-header__title">📦 Items Collection</h1>
+    <p class="page-header__subtitle">
+      Data fetched from <strong>MongoDB Atlas</strong> — <%= items.length %> document<%= items.length !== 1 ? 's' : '' %> found
+    </p>
+  </div>
+  <span class="badge badge--success">● Connected</span>
+</div>
+
+<% if (items.length === 0) { %>
+  <div class="empty-state">
+    <div class="empty-state__icon">📭</div>
+    <h3>No items yet</h3>
+    <p>
+      Your <code>items</code> collection in MongoDB Atlas is empty.<br />
+      Add documents directly in Atlas or via your seeder script.
+    </p>
+  </div>
+<% } else { %>
+  <div class="data-grid">
+    <% items.forEach(item => { %>
+      <a href="/data/<%= item._id %>" class="data-card">
+        <div class="data-card__header">
+          <span class="data-card__category"><%= item.category %></span>
+          <span class="data-card__date">
+            <%= new Date(item.createdAt).toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' }) %>
+          </span>
+        </div>
+        <h3 class="data-card__title"><%= item.title %></h3>
+        <p class="data-card__description">
+          <%= item.description || 'No description provided.' %>
+        </p>
+        <div class="data-card__footer">
+          <span class="data-card__author">✍️ <%= item.author %></span>
+          <span class="data-card__id">ID: <%= item._id.toString().slice(-6) %></span>
+        </div>
+      </a>
+    <% }) %>
+  </div>
+<% } %>
+
+<%- include('partials/footer') %>

@@ -1,0 +1,27 @@
+<%- include('partials/header', { title: item.title }) %>
+
+<div class="page-header">
+  <a href="/data" class="btn btn--outline btn--sm">← Back to Data</a>
+</div>
+
+<div class="item-detail">
+  <div class="item-detail__meta">
+    <span class="badge badge--category"><%= item.category %></span>
+    <span class="item-detail__date">
+      <%= new Date(item.createdAt).toLocaleDateString('en-GB', { day: '2-digit', month: 'long', year: 'numeric' }) %>
+    </span>
+  </div>
+
+  <h1 class="item-detail__title"><%= item.title %></h1>
+
+  <p class="item-detail__description">
+    <%= item.description || 'No description provided.' %>
+  </p>
+
+  <div class="item-detail__footer">
+    <span>✍️ <strong><%= item.author %></strong></span>
+    <span class="item-detail__id">MongoDB ID: <code><%= item._id %></code></span>
+  </div>
+</div>
+
+<%- include('partials/footer') %>
